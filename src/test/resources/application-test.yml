@@ -1,0 +1,33 @@
+# 测试环境配置
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+# 禁用AI调用（使用Mock）
+spring:
+  ai:
+    alibaba:
+      ai:
+        chat:
+          enabled: false
+        embedding:
+          enabled: false
+
+# 测试配置
+resume-chat:
+  agent:
+    max-results: 5
+    similarity-threshold: 0.7
+    cache-ttl: 60
+    enable-semantic-search: false

@@ -1,0 +1,92 @@
+spring:
+  application:
+    name: resume-chat-agent
+
+  # 数据库配置
+  datasource:
+    url: jdbc:h2:mem:resumedb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+
+  # H2控制台配置
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# Spring AI Alibaba 配置
+spring:
+  ai:
+    alibaba:
+      ai:
+        # DeepSeek API 配置
+        chat:
+          enabled: true
+          base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+          api-key: ${DEEPSEEK_API_KEY:your-deepseek-api-key-here}
+          model: deepseek-chat
+          temperature: 0.7
+          max-tokens: 2000
+
+        # 嵌入模型配置（用于语义搜索）
+        embedding:
+          enabled: true
+          base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+          api-key: ${DEEPSEEK_API_KEY:your-deepseek-api-key-here}
+          model: text-embedding-v2
+          dimensions: 1536
+
+        # 连接配置
+        connection:
+          connect-timeout: 10s
+          read-timeout: 30s
+
+        # 重试配置
+        retry:
+          max-attempts: 3
+          backoff:
+            initial-interval: 1s
+            multiplier: 2.0
+            max-interval: 10s
+
+# 应用配置
+resume-chat:
+  agent:
+    max-results: 10
+    similarity-threshold: 0.7
+    cache-ttl: 300  # 5分钟缓存
+    enable-semantic-search: true
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# 日志配置
+logging:
+  level:
+    com.resumechat: DEBUG
+    org.springframework.ai: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Swagger配置
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
